@@ -11,7 +11,7 @@ A **Blazor WebAssembly** web calculator for fast and convenient calculation of c
 
 ### 🔗 Live Demo
 The application is available online:  
-👉 **[Open FeedCalculator](https://github.io)**
+👉 **[Open FeedCalculator](https://nirnaethalavara-max.github.io/FeedCalculator/)
 
 ### ✨ Features
 - **Instant Calculation:** The total updates automatically in real time as you type, without page reloads.
@@ -48,7 +48,7 @@ The application is available online:
 
 ### 🔗 Дэма-версія
 Праграма даступная анлайн па спасылцы:  
-👉 **[Адкрыць FeedCalculator](https://github.io)**
+👉 **[Адкрыць FeedCalculator](https://nirnaethalavara-max.github.io/FeedCalculator/)
 
 ### ✨ Магчымасці
 - **Імгненны разлік:** вынік абнаўляецца аўтаматычна адразу падчас уводу лічбаў без перазагрузкі старонкі.
