@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="FeedCalculator/FeedCalculator.csproj" />
+  <Project Path="UnitTests/UnitTests.csproj" Id="9663dc0d-1cda-4088-b2a9-8cde7cdebf42" />
 </Solution>
