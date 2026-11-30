@@ -34,7 +34,7 @@ The application is available online:
 ### 🚀 Running Locally
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/nirnaethalavara-max?tab=repositories
    ```
 2. Open `FeedCalculatorSol.slnx` in **Visual Studio** (or run `dotnet run` in the project directory).
 3. Ensure `<base href="/" />` is set in `wwwroot/index.html` for local development.
@@ -71,7 +71,7 @@ The application is available online:
 ### 🚀 Як запусціць лакальна
 1. Кланіруйце рэпазіторый:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/nirnaethalavara-max?tab=repositories
    ```
 2. Адкрыйце рашэнне `FeedCalculatorSol.slnx` у **Visual Studio** (або запусціце праз камандны радок `dotnet run` у папцы праекта).
 3. Для лакальнага запуску ў файле `wwwroot/index.html` павінен быць указаны шлях `<base href="/" />`.
