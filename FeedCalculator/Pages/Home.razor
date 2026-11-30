@@ -7,53 +7,50 @@
             <input type="number" min="1" max="99999" inputmode="numeric" placeholder="1"
                    class="form-control form-control-lg text-center"
                    value="@calculator.Days"
-                   @oninput="OnDaysInput" />
+                   @oninput="HandleInput(() => calculator.Days, v => calculator.Days = v, min: 1)" />
             <div class="small text-uppercase fw-bold">
                 @GetDaysWord(calculator.Days)
             </div>
-            
         </div>
 
-
-        <div>
+        <div class="mb-2">
             <label>Цяляты (0–8 мес.): </label>
             <input type="number" min="0" max="99999" inputmode="numeric" placeholder="0"
                    class="form-control form-control-lg text-center"
                    value="@calculator.Calves0To8"
-                   @oninput="OnCalves0To8Input" />
-
+                   @oninput="HandleInput(() => calculator.Calves0To8, v => calculator.Calves0To8 = v)" />
         </div>
 
-        <div>
+        <div class="mb-2">
             <label>Цяляты (9–15 мес.): </label>
             <input type="number" min="0" max="99999" inputmode="numeric" placeholder="0"
                    class="form-control form-control-lg text-center"
                    value="@calculator.Calves9To15"
-                   @oninput="OnCalves9To15Input" />
+                   @oninput="HandleInput(() => calculator.Calves9To15, v => calculator.Calves9To15 = v)" />
         </div>
 
-        <div>
-            <label>Ялавыя і сьцельныя (да 6 мес.) каровы: </label>
+        <div class="mb-2">
+            <label>Ялавыя і сцельныя (да 6 мес.) каровы: </label>
             <input type="number" min="0" max="99999" inputmode="numeric" placeholder="0"
                    class="form-control form-control-lg text-center"
                    value="@calculator.DryCows"
-                   @oninput="OnDryCowsInput" />
+                   @oninput="HandleInput(() => calculator.DryCows, v => calculator.DryCows = v)" />
         </div>
 
-        <div>
-            <label>Сьцельныя (7-9 мес.) каровы: </label>
+        <div class="mb-2">
+            <label>Сцельныя (7–9 мес.) каровы: </label>
             <input type="number" min="0" max="99999" inputmode="numeric" placeholder="0"
                    class="form-control form-control-lg text-center"
                    value="@calculator.PregnantCows"
-                   @oninput="OnPregnantCowsInput" />
+                   @oninput="HandleInput(() => calculator.PregnantCows, v => calculator.PregnantCows = v)" />
         </div>
 
-        <div>
+        <div class="mb-2">
             <label>Быкі: </label>
             <input type="number" min="0" max="99999" inputmode="numeric" placeholder="0"
                    class="form-control form-control-lg text-center"
                    value="@calculator.MaleCows"
-                   @oninput="OnMaleCowsInput" />
+                   @oninput="HandleInput(() => calculator.MaleCows, v => calculator.MaleCows = v)" />
         </div>
 
         <div class="alert alert-success text-center mt-4 mb-4">
@@ -61,58 +58,46 @@
             <div>кармавых адзінак</div>
         </div>
 
-        <button type="button" class="btn btn-outline-danger btn-lg w-100 mt-2" @onclick="calculator.Reset">Ачысціць</button>
-               
+        <button type="button" class="btn btn-outline-danger btn-lg w-100 mt-2" @onclick="calculator.Reset">
+            Ачысціць
+        </button>
     </div>
 </div>
 
-
-
 @code {
-    private FeedCalculatorModel calculator = new FeedCalculatorModel();
-    private void OnCalves0To8Input(ChangeEventArgs e)
-    {
-        calculator.Calves0To8 = FilterInput(e.Value?.ToString(), calculator.Calves0To8);
-    }
-    private void OnCalves9To15Input(ChangeEventArgs e)
-    {
-        calculator.Calves9To15 = FilterInput(e.Value?.ToString(), calculator.Calves9To15);
-    }
-    private void OnDryCowsInput(ChangeEventArgs e)
-    {
-        calculator.DryCows = FilterInput(e.Value?.ToString(), calculator.DryCows);
-    }
-    private void OnPregnantCowsInput(ChangeEventArgs e)
-    {
-        calculator.PregnantCows = FilterInput(e.Value?.ToString(), calculator.PregnantCows);
-    }
-    private void OnMaleCowsInput(ChangeEventArgs e)
-    {
-        calculator.MaleCows = FilterInput(e.Value?.ToString(), calculator.MaleCows);
-    }
-    private void OnDaysInput(ChangeEventArgs e)
-    {
-        calculator.Days = FilterInput(e.Value?.ToString(), calculator.Days);
-    }
-    private int? FilterInput(string? rawText, int? previousValue)
-    {
-        if (string.IsNullOrWhiteSpace(rawText))
-            return null;
+    private FeedCalculatorModel calculator = new();
 
-        if (int.TryParse(rawText, out int number) && number >= 0 && number <= 99999)
-            return number;
-
-        return previousValue;
-    }
-    private string GetDaysWord(int? days)
+    // Фабрыка дэлегатаў для апрацоўкі ўводу
+    private Action<ChangeEventArgs> HandleInput(Func<int?> getter, Action<int?> setter, int min = 0)
     {
-        int value = days ?? 1; // Калі поле пустое (null), выкарыстоўваецца 1 (верне "дзень")
-
-        int lastTwo = value % 100;
-        if (lastTwo >= 11 && lastTwo <= 14)
+        return e =>
         {
+            var rawText = e.Value?.ToString();
+
+            if (string.IsNullOrWhiteSpace(rawText))
+            {
+                setter(null);
+                return;
+            }
+
+            if (int.TryParse(rawText, out int number) && number >= min && number <= 99999)
+            {
+                setter(number);
+            }
+            else
+            {
+                setter(getter());
+            }
+        };
+    }
+
+    private static string GetDaysWord(int? days)
+    {
+        int value = days ?? 1;
+        int lastTwo = value % 100;
+
+        if (lastTwo is >= 11 and <= 14)
             return "дзён";
-        }
 
         return (value % 10) switch
         {
@@ -121,6 +106,4 @@
             _ => "дзён"
         };
     }
-
-
 }
